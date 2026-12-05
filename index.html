@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seungtae Kim · Robotics Projects</title>
+<meta name="description" content="휴머노이드 모션, 텔레오퍼레이션, VLA, 시뮬레이션 프로젝트 모음">
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4; --card:#fff; --accent:#2563eb; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --card:#1c1917; --accent:#60a5fa; --warn:#fbbf24; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
+  header h1 { font-size:2rem; margin:0 0 4px; }
+  header p { color:var(--muted); margin:4px 0; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 8px; }
+  nav a { color:var(--fg); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:.9rem; }
+  h2 { margin:48px 0 12px; font-size:1.25rem; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; }
+  article h3 { margin:0 0 6px; font-size:1.05rem; }
+  article p { margin:0 0 10px; color:var(--muted); font-size:.93rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:1px 7px; color:var(--muted); }
+  .links { margin-top:10px; display:flex; gap:14px; font-size:.9rem; }
+  .links a { color:var(--accent); }
+  .note { font-size:.78rem; color:var(--warn); margin:0 0 8px; }
+  footer { margin-top:64px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Seungtae Kim</h1>
+  <p>Robot learning engineer · 휴머노이드 모션 생성, VR 텔레오퍼레이션, VLA(π0.5) 데이터 수집·학습, Isaac Sim / MuJoCo 시뮬레이션</p>
+  <p><a href="https://github.com/Seungtae451">github.com/Seungtae451</a></p>
+  <nav>
+    <a href="#humanoid">휴머노이드 모션</a>
+    <a href="#teleop">텔레오퍼레이션 · VLA</a>
+    <a href="#sim">시뮬레이션 · 재구성</a>
+    <a href="#rl">강화학습 보행</a>
+  </nav>
+</header>
+
+<h2 id="humanoid">휴머노이드 모션 · 전신 제어</h2>
+<div class="grid">
+  <article>
+    <h3>SuperMimic F26 브라우저 시뮬레이션</h3>
+    <p>학습한 휴머노이드 정책과 월드 모델, MuJoCo를 브라우저 WebWorker 안에서 직접 실행하는 데모. 서버 없이 ONNX Runtime Web + WASM으로 돌아가며, 학습 체크포인트가 나오면 검증을 거쳐 자동으로 다시 배포된다.</p>
+    <div class="links"><a href="https://seungtae451.github.io/supermimic_f26/">데모</a><a href="https://github.com/Seungtae451/supermimic_f26">코드</a></div>
+    <div class="tags"><span>MuJoCo</span><span>ONNX Runtime Web</span><span>WASM</span><span>World model</span></div>
+  </article>
+  <article>
+    <h3>Humanoid v10 모션 스택 리포트</h3>
+    <p>26모터 휴머노이드(v10)를 위한 모션 리타게팅 → SuperMimic 학습 → 평가까지의 전체 파이프라인과 결과를 정리한 웹 리포트.</p>
+    <div class="links"><a href="https://seungtae451.github.io/v10-report/">리포트</a></div>
+    <div class="tags"><span>Retargeting</span><span>SuperMimic</span><span>Evaluation</span></div>
+  </article>
+  <article>
+    <h3>SuperMimic 재현 (Cocelo 적용)</h3>
+    <p>논문 <em>SuperMimic</em>(미분 가능한 월드 모델 + 짧은 구간 BPTT actor-critic) 재현 코드. LAFAN1에서 논문 수준(0.82) 추적 점수를 RTX 5090 한 장으로 1.66시간에 도달. 원 재현 코드는 CuboiLeo 작업이며, 이 저장소는 회사 로봇 적용을 위한 사본이다.</p>
+    <p class="note">추정: 본인 기여 범위(커밋 1개)는 확인 필요</p>
+    <div class="links"><a href="https://github.com/Seungtae451/SuperMimic-Reproduced_Cocelo">코드</a></div>
+    <div class="tags"><span>mjlab</span><span>MuJoCo Warp</span><span>PyTorch</span><span>torchrun</span></div>
+  </article>
+  <article>
+    <h3>SuperMimic 학습 GUI</h3>
+    <p>로봇 선택 → 데이터(LAFAN1 / BONES-SEED) → 리타게팅(SOMA + UMR) → 학습 → Viser 재생까지 4단계를 한 데스크톱 앱에서 실행. 기존 스크립트는 실행만 하고 결과는 실행별 폴더에 분리 저장한다.</p>
+    <p class="note">공개 저장소 없음</p>
+    <div class="tags"><span>PySide6</span><span>Viser</span><span>pytest</span></div>
+  </article>
+  <article>
+    <h3>Neural Motion Retargeting · V10 재현</h3>
+    <p>논문 <em>Make Tracking Easy (NMR)</em>을 휴머노이드 V10에 맞춰 재구현. MotionMillion 데이터와 GMR로 V10 전용 타깃을 새로 생성하는 파일럿 단계(물리 미세조정은 미완).</p>
+    <div class="links"><a href="https://github.com/Seungtae451/neural_motion_re-targeting">코드</a></div>
+    <div class="tags"><span>MotionMillion</span><span>SMPL-X</span><span>MuJoCo</span><span>PyTorch</span></div>
+  </article>
+  <article>
+    <h3>Video2Humanoid</h3>
+    <p>YouTube 영상(GEM-X), 텍스트 설명(Kimodo), BVH/AMC 파일을 휴머노이드 26관절 · 50Hz 참조 모션으로 변환하고 MuJoCo에서 재생하는 데스크톱 앱.</p>
+    <p class="note">추정: 폴더 이름이 reference라 본인 작업인지 확인 필요 · 공개 저장소 없음</p>
+    <div class="tags"><span>GEM-X</span><span>Kimodo</span><span>MuJoCo</span></div>
+  </article>
+</div>
+
+<h2 id="teleop">텔레오퍼레이션 · VLA</h2>
+<div class="grid">
+  <article>
+    <h3>Humanoid V9 Quest 텔레오퍼레이션 + π0.5</h3>
+    <p>Quest 3 상체 트래킹으로 휴머노이드 양팔을 조작하고 스틱 입력은 기존 RL 보행 정책에 전달. 테이블로 걸어가 박스를 드는 시연을 LeRobot v2.1 데이터셋으로 자동 저장한다.</p>
+    <p class="note">비공개 저장소</p>
+    <div class="tags"><span>Isaac Sim 5.1</span><span>Isaac Lab</span><span>Quest 3 WebXR</span><span>LeRobot</span></div>
+  </article>
+  <article>
+    <h3>Quest 연동 F14 로봇팔 VLA</h3>
+    <p>Quest 컨트롤러로 F14 로봇팔을 원격 조작해 100개 에피소드(약 5.5만 프레임)를 수집하고, OpenPI π0.5를 LoRA + FSDP로 RTX 5080 두 장에서 학습. MuJoCo 프로토타입에서 Isaac Sim 버전으로 발전.</p>
+    <p class="note">비공개 저장소 (quest_robot_isaac, VLA_with_F14, final_quest_robot_isaac)</p>
+    <div class="tags"><span>OpenPI π0.5</span><span>JAX</span><span>Pinocchio IK</span><span>MuJoCo</span></div>
+  </article>
+  <article>
+    <h3>Exclusion Pick-and-Place · π0.5 평가</h3>
+    <p>“이 색만 빼고 그릇에 넣어” 같은 제외 지시를 Franka 로봇이 수행하도록 Quest로 시연을 모으고, π0.5 롤아웃을 RTC(실시간 청크 실행) 조건별로 40회 평가해 영상과 함께 비교한 페이지.</p>
+    <div class="links"><a href="https://seungtae451.github.io/exclusion_inference/">결과 페이지</a><a href="https://github.com/Seungtae451/exclusion_inference">코드</a></div>
+    <div class="tags"><span>Isaac Lab</span><span>Franka</span><span>π0.5</span><span>RTC</span></div>
+  </article>
+  <article>
+    <h3>Subtask 라벨링 GUI</h3>
+    <p>RB-Y1 텔레오퍼레이션 데이터(LeRobot)의 헤드 카메라 영상에 서브태스크 구간을 표시하는 오프라인 도구. 로컬 VLM이 초안을 만들고 사람이 검수한다. 파이썬 파일 하나, 네트워크 접근 없음.</p>
+    <div class="links"><a href="https://github.com/Seungtae451/subtask_labeling_gui">코드</a></div>
+    <div class="tags"><span>LeRobot</span><span>VLM</span><span>Python stdlib</span></div>
+  </article>
+  <article>
+    <h3>Tesollo DG-5F 핸드 리타게팅 비교</h3>
+    <p>MANUS-style 각도 매핑, AnyDexRetarget, Wuji Retargeting, GeoRT 네 가지 손 리타게팅 방식을 같은 데이터로 구현·비교하고 실패 원인까지 정리한 벤치마크 보고서.</p>
+    <div class="links"><a href="https://github.com/Seungtae451/hand_teleoperation">코드 · 보고서</a></div>
+    <div class="tags"><span>Dexterous hand</span><span>Retargeting</span><span>Benchmark</span></div>
+  </article>
+</div>
+
+<h2 id="sim">시뮬레이션 · 3D 재구성</h2>
+<div class="grid">
+  <article>
+    <h3>로컬 NuRec → Isaac Sim (RB-Y1)</h3>
+    <p>영상을 외부로 보내지 않고 영상 → COLMAP → 3DGUT → NuRec USDZ로 변환해 Isaac Sim 장면으로 쓰는 오프라인 Docker 파이프라인. 인터넷 없는 서버로 옮기는 절차까지 포함.</p>
+    <div class="links"><a href="https://github.com/Seungtae451/rby1_isaacsim">코드</a></div>
+    <div class="tags"><span>COLMAP</span><span>3DGUT</span><span>NuRec</span><span>Docker</span></div>
+  </article>
+</div>
+
+<h2 id="rl">강화학습 보행</h2>
+<div class="grid">
+  <article>
+    <h3>FlaminGO Light · Isaac Lab RL</h3>
+    <p>바퀴-다리형 로봇 FlaminGO Light의 보행 및 점프 강화학습 환경.</p>
+    <p class="note">추정: 회사 공용 코드에서 출발했고 본인 기여 범위 확인 필요</p>
+    <div class="links"><a href="https://github.com/Seungtae451/IsaacSim_flamingo_light">보행</a><a href="https://github.com/Seungtae451/flamingo_light_jump">점프</a></div>
+    <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Legged-wheeled</span></div>
+  </article>
+</div>
+
+<footer>2026 · Seungtae Kim</footer>
+</main>
+</body>
+</html>
