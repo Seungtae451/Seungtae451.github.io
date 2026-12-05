@@ -3,142 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seungtae Kim · Robotics Projects</title>
-<meta name="description" content="휴머노이드 모션, 텔레오퍼레이션, VLA, 시뮬레이션 프로젝트 모음">
+<title>Seungtae Kim · Robot Learning</title>
+<meta name="description" content="휴머노이드 모션, VR 텔레오퍼레이션, VLA 데이터와 학습, 로봇 시뮬레이션 프로젝트 모음">
+<meta property="og:title" content="Seungtae Kim · Robot Learning">
+<meta property="og:description" content="휴머노이드 모션, VR 텔레오퍼레이션, VLA, 로봇 시뮬레이션 프로젝트">
+<meta property="og:image" content="https://seungtae451.github.io/img/supermimic-lafan40-dance2_subject4.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4; --card:#fff; --accent:#2563eb; --warn:#b45309; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --card:#1c1917; --accent:#60a5fa; --warn:#fbbf24; } }
+  :root {
+    --bg:#f4f2ee; --surface:#fbfaf7; --ink:#15171a; --ink-2:#4a4f57; --ink-3:#868b93;
+    --line:#dcd8d0; --accent:#1f4fd6; --accent-soft:#e3e9fb; --warn:#9a5b00;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1012; --surface:#17191c; --ink:#eceae6; --ink-2:#b0b3b8; --ink-3:#7b7f86;
+            --line:#2a2d31; --accent:#7ea2ff; --accent-soft:#1b2440; --warn:#e0a84a; }
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
-  header h1 { font-size:2rem; margin:0 0 4px; }
-  header p { color:var(--muted); margin:4px 0; }
-  nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 8px; }
-  nav a { color:var(--fg); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:.9rem; }
-  h2 { margin:48px 0 12px; font-size:1.25rem; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
-  article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; }
-  article h3 { margin:0 0 6px; font-size:1.05rem; }
-  article p { margin:0 0 10px; color:var(--muted); font-size:.93rem; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px; }
-  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:1px 7px; color:var(--muted); }
-  .links { margin-top:10px; display:flex; gap:14px; font-size:.9rem; }
-  .links a { color:var(--accent); }
-  .note { font-size:.78rem; color:var(--warn); margin:0 0 8px; }
-  footer { margin-top:64px; color:var(--muted); font-size:.85rem; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:17px/1.65 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Noto Sans KR", sans-serif;
+         -webkit-font-smoothing:antialiased; word-break:keep-all; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  .eyebrow { font:600 12px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 85%, transparent);
+         backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .bar b { font-weight:700; letter-spacing:-.01em; }
+  .bar nav { display:flex; gap:26px; font-size:14px; }
+  .bar nav a { text-decoration:none; color:var(--ink-2); }
+  .bar nav a:hover { color:var(--ink); }
+  @media (max-width:640px){ .bar nav a:not(:last-child){ display:none; } }
+
+  /* hero */
+  .hero { padding:96px 0 72px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  .hero h1 { font-size:clamp(40px,6vw,72px); line-height:1.08; letter-spacing:-.035em; margin:20px 0 24px; font-weight:800; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero p.lead { font-size:19px; color:var(--ink-2); margin:0 0 32px; max-width:34em; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:999px; font-size:15px; font-weight:600; text-decoration:none; border:1px solid var(--line); }
+  .btn.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .btn:hover { transform:translateY(-1px); }
+  .hero figure { margin:0; position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/5; }
+  .hero figure img { width:100%; height:100%; object-fit:cover; object-position:84% 100%; transform:scale(1.18); transform-origin:84% 100%; display:block; }
+  .hero figcaption { position:absolute; left:16px; bottom:16px; font:500 12px/1 var(--mono); background:rgba(15,16,18,.72); color:#fff; padding:8px 12px; border-radius:8px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stats div { padding:26px 0 24px; }
+  .stats div + div { padding-left:24px; border-left:1px solid var(--line); }
+  .stats strong { display:block; font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1.1; }
+  .stats span { font-size:14px; color:var(--ink-3); }
+  @media (max-width:860px){
+    .hero { grid-template-columns:1fr; padding-top:56px; gap:36px; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .stats div:nth-child(3){ padding-left:0; border-left:0; border-top:1px solid var(--line); }
+    .stats div:nth-child(4){ border-top:1px solid var(--line); }
+  }
+
+  /* sections */
+  section { padding:104px 0 0; }
+  .head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:44px; }
+  .head h2 { font-size:clamp(30px,3.6vw,44px); letter-spacing:-.03em; line-height:1.15; margin:14px 0 0; font-weight:800; }
+  .head p { color:var(--ink-2); max-width:26em; margin:0; font-size:15px; }
+  @media (max-width:760px){ .head { flex-direction:column; align-items:start; } }
+
+  /* featured */
+  .feature { display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; padding:40px 0; border-top:1px solid var(--line); }
+  .feature:nth-of-type(even) .media { order:2; }
+  .media { border-radius:18px; overflow:hidden; background:var(--surface); border:1px solid var(--line); aspect-ratio:16/9; }
+  .media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+  .feature:hover .media img { transform:scale(1.03); }
+  .media.type { display:grid; place-items:center; background:linear-gradient(135deg,var(--accent-soft),var(--surface)); }
+  .media.type .mark { font-size:clamp(72px,10vw,128px); font-weight:800; letter-spacing:-.05em; color:var(--accent); line-height:1; }
+  .media.type .sub { font:500 13px/1.6 var(--mono); color:var(--ink-2); text-align:center; margin-top:14px; }
+  .num { font:600 13px/1 var(--mono); color:var(--ink-3); }
+  .feature h3 { font-size:30px; letter-spacing:-.025em; line-height:1.2; margin:14px 0 14px; font-weight:750; }
+  .feature p { color:var(--ink-2); margin:0 0 18px; }
+  .facts { list-style:none; padding:0; margin:0 0 22px; display:grid; gap:8px; font-size:15px; }
+  .facts li { padding-left:18px; position:relative; }
+  .facts li::before { content:""; position:absolute; left:0; top:.72em; width:8px; height:2px; background:var(--accent); }
+  .links { display:flex; gap:18px; flex-wrap:wrap; font-size:15px; font-weight:600; }
+  .links a { text-decoration:none; color:var(--accent); }
+  .links a::after { content:" ↗"; }
+  .links a:hover { text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:860px){ .feature { grid-template-columns:1fr; gap:24px; } .feature:nth-of-type(even) .media { order:0; } }
+
+  /* index */
+  .group { display:grid; grid-template-columns:220px 1fr; gap:32px; padding:28px 0; border-top:1px solid var(--line); }
+  .group > h3 { margin:6px 0 0; font-size:15px; font-weight:700; }
+  .group > h3 small { display:block; font:500 12px/1.6 var(--mono); color:var(--ink-3); margin-top:6px; letter-spacing:.04em; }
+  .row { display:grid; grid-template-columns:1fr auto; gap:6px 24px; padding:18px 0; border-bottom:1px dashed var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row h4 { margin:0; font-size:18px; letter-spacing:-.01em; font-weight:700; }
+  .row p { grid-column:1 / -1; margin:0; color:var(--ink-2); font-size:15px; max-width:52em; }
+  .row .tags { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .tags span { font:500 12px/1 var(--mono); color:var(--ink-3); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+  .status { display:flex; gap:8px; align-items:start; font-size:13px; font-weight:600; white-space:nowrap; }
+  .status a, .status span { text-decoration:none; padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); }
+  .status a.live { background:var(--accent-soft); border-color:transparent; color:var(--accent); }
+  .status a:hover { border-color:var(--ink-3); color:var(--ink); }
+  .note { grid-column:1 / -1; font-size:12.5px; color:var(--warn); }
+  @media (max-width:760px){ .group { grid-template-columns:1fr; gap:4px; } .row { grid-template-columns:1fr; } }
+
+  /* stack */
+  .stack { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .stack div { background:var(--surface); padding:24px; }
+  .stack h4 { margin:0 0 10px; font:600 12px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+  .stack p { margin:0; font-size:15px; line-height:1.8; }
+  @media (max-width:860px){ .stack { grid-template-columns:repeat(2,1fr); } }
+
+  footer { padding:120px 0 56px; }
+  footer .big { font-size:clamp(32px,5vw,56px); font-weight:800; letter-spacing:-.035em; line-height:1.1; margin:0 0 28px; }
+  footer .meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:22px; color:var(--ink-3); font-size:14px; }
+
+  @media (prefers-reduced-motion: reduce){ * { transition:none !important; scroll-behavior:auto !important; } .btn:hover{ transform:none; } }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Seungtae Kim</h1>
-  <p>Robot learning engineer · 휴머노이드 모션 생성, VR 텔레오퍼레이션, VLA(π0.5) 데이터 수집·학습, Isaac Sim / MuJoCo 시뮬레이션</p>
-  <p><a href="https://github.com/Seungtae451">github.com/Seungtae451</a></p>
-  <nav>
-    <a href="#humanoid">휴머노이드 모션</a>
-    <a href="#teleop">텔레오퍼레이션 · VLA</a>
-    <a href="#sim">시뮬레이션 · 재구성</a>
-    <a href="#rl">강화학습 보행</a>
-  </nav>
+
+<header class="bar">
+  <div class="wrap">
+    <b>Seungtae Kim</b>
+    <nav>
+      <a href="#work">대표 작업</a>
+      <a href="#index">전체 프로젝트</a>
+      <a href="#stack">기술</a>
+      <a href="https://github.com/Seungtae451">GitHub ↗</a>
+    </nav>
+  </div>
 </header>
 
-<h2 id="humanoid">휴머노이드 모션 · 전신 제어</h2>
-<div class="grid">
-  <article>
-    <h3>SuperMimic F26 브라우저 시뮬레이션</h3>
-    <p>학습한 휴머노이드 정책과 월드 모델, MuJoCo를 브라우저 WebWorker 안에서 직접 실행하는 데모. 서버 없이 ONNX Runtime Web + WASM으로 돌아가며, 학습 체크포인트가 나오면 검증을 거쳐 자동으로 다시 배포된다.</p>
-    <div class="links"><a href="https://seungtae451.github.io/supermimic_f26/">데모</a><a href="https://github.com/Seungtae451/supermimic_f26">코드</a></div>
-    <div class="tags"><span>MuJoCo</span><span>ONNX Runtime Web</span><span>WASM</span><span>World model</span></div>
-  </article>
-  <article>
-    <h3>Humanoid v10 모션 스택 리포트</h3>
-    <p>26모터 휴머노이드(v10)를 위한 모션 리타게팅 → SuperMimic 학습 → 평가까지의 전체 파이프라인과 결과를 정리한 웹 리포트.</p>
-    <div class="links"><a href="https://seungtae451.github.io/v10-report/">리포트</a></div>
-    <div class="tags"><span>Retargeting</span><span>SuperMimic</span><span>Evaluation</span></div>
-  </article>
-  <article>
-    <h3>SuperMimic 재현 (Cocelo 적용)</h3>
-    <p>논문 <em>SuperMimic</em>(미분 가능한 월드 모델 + 짧은 구간 BPTT actor-critic) 재현 코드. LAFAN1에서 논문 수준(0.82) 추적 점수를 RTX 5090 한 장으로 1.66시간에 도달. 원 재현 코드는 CuboiLeo 작업이며, 이 저장소는 회사 로봇 적용을 위한 사본이다.</p>
-    <p class="note">추정: 본인 기여 범위(커밋 1개)는 확인 필요</p>
-    <div class="links"><a href="https://github.com/Seungtae451/SuperMimic-Reproduced_Cocelo">코드</a></div>
-    <div class="tags"><span>mjlab</span><span>MuJoCo Warp</span><span>PyTorch</span><span>torchrun</span></div>
-  </article>
-  <article>
-    <h3>SuperMimic 학습 GUI</h3>
-    <p>로봇 선택 → 데이터(LAFAN1 / BONES-SEED) → 리타게팅(SOMA + UMR) → 학습 → Viser 재생까지 4단계를 한 데스크톱 앱에서 실행. 기존 스크립트는 실행만 하고 결과는 실행별 폴더에 분리 저장한다.</p>
-    <p class="note">공개 저장소 없음</p>
-    <div class="tags"><span>PySide6</span><span>Viser</span><span>pytest</span></div>
-  </article>
-  <article>
-    <h3>Neural Motion Retargeting · V10 재현</h3>
-    <p>논문 <em>Make Tracking Easy (NMR)</em>을 휴머노이드 V10에 맞춰 재구현. MotionMillion 데이터와 GMR로 V10 전용 타깃을 새로 생성하는 파일럿 단계(물리 미세조정은 미완).</p>
-    <div class="links"><a href="https://github.com/Seungtae451/neural_motion_re-targeting">코드</a></div>
-    <div class="tags"><span>MotionMillion</span><span>SMPL-X</span><span>MuJoCo</span><span>PyTorch</span></div>
-  </article>
-  <article>
-    <h3>Video2Humanoid</h3>
-    <p>YouTube 영상(GEM-X), 텍스트 설명(Kimodo), BVH/AMC 파일을 휴머노이드 26관절 · 50Hz 참조 모션으로 변환하고 MuJoCo에서 재생하는 데스크톱 앱.</p>
-    <p class="note">추정: 폴더 이름이 reference라 본인 작업인지 확인 필요 · 공개 저장소 없음</p>
-    <div class="tags"><span>GEM-X</span><span>Kimodo</span><span>MuJoCo</span></div>
-  </article>
-</div>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Robot Learning · Humanoids · Teleoperation</div>
+      <h1>사람의 움직임을<br><em>로봇의 움직임</em>으로.</h1>
+      <p class="lead">사람 모션을 휴머노이드에 옮기는 리타게팅과 전신 추종 정책, VR로 로봇을 조작해 데이터를 모으고 VLA를 학습·평가하는 파이프라인을 만듭니다. Isaac Sim과 MuJoCo 위에서 구현하고 직접 검증합니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">대표 작업 보기</a>
+        <a class="btn" href="https://github.com/Seungtae451">GitHub ↗</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/supermimic-lafan40-dance2_subject4.jpg" alt="MuJoCo에서 춤 동작을 따라 하는 휴머노이드 v10 정책" width="1280" height="720">
+      <figcaption>SuperMimic policy · MuJoCo</figcaption>
+    </figure>
+  </div>
 
-<h2 id="teleop">텔레오퍼레이션 · VLA</h2>
-<div class="grid">
-  <article>
-    <h3>Humanoid V9 Quest 텔레오퍼레이션 + π0.5</h3>
-    <p>Quest 3 상체 트래킹으로 휴머노이드 양팔을 조작하고 스틱 입력은 기존 RL 보행 정책에 전달. 테이블로 걸어가 박스를 드는 시연을 LeRobot v2.1 데이터셋으로 자동 저장한다.</p>
-    <p class="note">비공개 저장소</p>
-    <div class="tags"><span>Isaac Sim 5.1</span><span>Isaac Lab</span><span>Quest 3 WebXR</span><span>LeRobot</span></div>
-  </article>
-  <article>
-    <h3>Quest 연동 F14 로봇팔 VLA</h3>
-    <p>Quest 컨트롤러로 F14 로봇팔을 원격 조작해 100개 에피소드(약 5.5만 프레임)를 수집하고, OpenPI π0.5를 LoRA + FSDP로 RTX 5080 두 장에서 학습. MuJoCo 프로토타입에서 Isaac Sim 버전으로 발전.</p>
-    <p class="note">비공개 저장소 (quest_robot_isaac, VLA_with_F14, final_quest_robot_isaac)</p>
-    <div class="tags"><span>OpenPI π0.5</span><span>JAX</span><span>Pinocchio IK</span><span>MuJoCo</span></div>
-  </article>
-  <article>
-    <h3>Exclusion Pick-and-Place · π0.5 평가</h3>
-    <p>“이 색만 빼고 그릇에 넣어” 같은 제외 지시를 Franka 로봇이 수행하도록 Quest로 시연을 모으고, π0.5 롤아웃을 RTC(실시간 청크 실행) 조건별로 40회 평가해 영상과 함께 비교한 페이지.</p>
-    <div class="links"><a href="https://seungtae451.github.io/exclusion_inference/">결과 페이지</a><a href="https://github.com/Seungtae451/exclusion_inference">코드</a></div>
-    <div class="tags"><span>Isaac Lab</span><span>Franka</span><span>π0.5</span><span>RTC</span></div>
-  </article>
-  <article>
-    <h3>Subtask 라벨링 GUI</h3>
-    <p>RB-Y1 텔레오퍼레이션 데이터(LeRobot)의 헤드 카메라 영상에 서브태스크 구간을 표시하는 오프라인 도구. 로컬 VLM이 초안을 만들고 사람이 검수한다. 파이썬 파일 하나, 네트워크 접근 없음.</p>
-    <div class="links"><a href="https://github.com/Seungtae451/subtask_labeling_gui">코드</a></div>
-    <div class="tags"><span>LeRobot</span><span>VLM</span><span>Python stdlib</span></div>
-  </article>
-  <article>
-    <h3>Tesollo DG-5F 핸드 리타게팅 비교</h3>
-    <p>MANUS-style 각도 매핑, AnyDexRetarget, Wuji Retargeting, GeoRT 네 가지 손 리타게팅 방식을 같은 데이터로 구현·비교하고 실패 원인까지 정리한 벤치마크 보고서.</p>
-    <div class="links"><a href="https://github.com/Seungtae451/hand_teleoperation">코드 · 보고서</a></div>
-    <div class="tags"><span>Dexterous hand</span><span>Retargeting</span><span>Benchmark</span></div>
-  </article>
-</div>
+  <div class="stats">
+    <div><strong>13</strong><span>프로젝트</span></div>
+    <div><strong>3</strong><span>바로 열어 보는 데모·리포트</span></div>
+    <div><strong>26</strong><span>DoF 휴머노이드 전신 제어</span></div>
+    <div><strong>π0.5</strong><span>VLA 데이터 수집·학습·평가</span></div>
+  </div>
 
-<h2 id="sim">시뮬레이션 · 3D 재구성</h2>
-<div class="grid">
-  <article>
-    <h3>로컬 NuRec → Isaac Sim (RB-Y1)</h3>
-    <p>영상을 외부로 보내지 않고 영상 → COLMAP → 3DGUT → NuRec USDZ로 변환해 Isaac Sim 장면으로 쓰는 오프라인 Docker 파이프라인. 인터넷 없는 서버로 옮기는 절차까지 포함.</p>
-    <div class="links"><a href="https://github.com/Seungtae451/rby1_isaacsim">코드</a></div>
-    <div class="tags"><span>COLMAP</span><span>3DGUT</span><span>NuRec</span><span>Docker</span></div>
-  </article>
-</div>
+  <section id="work">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>대표 작업</h2>
+      </div>
+      <p>결과를 바로 확인할 수 있는 세 가지. 모두 브라우저에서 열립니다.</p>
+    </div>
 
-<h2 id="rl">강화학습 보행</h2>
-<div class="grid">
-  <article>
-    <h3>FlaminGO Light · Isaac Lab RL</h3>
-    <p>바퀴-다리형 로봇 FlaminGO Light의 보행 및 점프 강화학습 환경.</p>
-    <p class="note">추정: 회사 공용 코드에서 출발했고 본인 기여 범위 확인 필요</p>
-    <div class="links"><a href="https://github.com/Seungtae451/IsaacSim_flamingo_light">보행</a><a href="https://github.com/Seungtae451/flamingo_light_jump">점프</a></div>
-    <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Legged-wheeled</span></div>
-  </article>
-</div>
+    <article class="feature">
+      <div class="media"><img src="img/retarget-soma-vs-umr-run1_subject5.jpg" alt="SOMA와 UMR 리타게팅 결과를 나란히 비교한 휴머노이드 달리기 장면" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="num">01 — Humanoid v10</div>
+        <h3>휴머노이드 v10 모션 스택</h3>
+        <p>사람 모션캡처를 26모터 휴머노이드로 옮기고, 그 모션을 따라 하는 정책을 학습한 뒤, 명령에서 다음 모션을 만드는 플래너까지 이어 붙였습니다.</p>
+        <ul class="facts">
+          <li>리타게팅: NVIDIA SOMA 초기해 → UMR 최적화, 관통·관절 한계 위반 0</li>
+          <li>추종 정책: SuperMimic F26, LAFAN1 40클립 학습</li>
+          <li>모든 영상은 학습한 체크포인트를 MuJoCo에서 재생해 녹화</li>
+        </ul>
+        <div class="links"><a href="https://seungtae451.github.io/v10-report/">리포트 보기</a></div>
+      </div>
+    </article>
 
-<footer>2026 · Seungtae Kim</footer>
+    <article class="feature">
+      <div class="media"><img src="img/supermimic-lafan40-jumps1_subject1.jpg" alt="점프 동작을 따라 하는 휴머노이드 정책" loading="lazy" width="1280" height="720"></div>
+      <div>
+        <div class="num">02 — In-browser simulation</div>
+        <h3>브라우저에서 도는 휴머노이드 정책</h3>
+        <p>정책, 학습한 월드 모델, MuJoCo 물리 엔진을 각 방문자의 브라우저 WebWorker 안에서 실행합니다. 서버 시뮬레이션이나 스트리밍 없이 동작합니다.</p>
+        <ul class="facts">
+          <li>ONNX Runtime Web + MuJoCo WASM</li>
+          <li>새 체크포인트가 나오면 ONNX 일치·모션 해시·WASM 테스트를 통과해야 자동 배포</li>
+        </ul>
+        <div class="links"><a href="https://seungtae451.github.io/supermimic_f26/">데모 열기</a><a href="https://github.com/Seungtae451/supermimic_f26">코드</a></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="media type"><div><div class="mark">π<sub style="font-size:.4em">0.5</sub></div><div class="sub">“빨강만 빼고 그릇에 넣어”<br>Franka · Isaac Lab · 40 rollouts</div></div></div>
+      <div>
+        <div class="num">03 — VLA evaluation</div>
+        <h3>Exclusion Pick-and-Place</h3>
+        <p>한 색을 제외하라는 지시를 따르는 조작 작업을 만들고, Quest로 시연을 모아 π0.5를 학습했습니다. 전체 지시문 정책과 단계별 지시문 정책을 같은 초기 배치에서 비교합니다.</p>
+        <ul class="facts">
+          <li>시드 1000–1019, 제외 색마다 5개 배치 × 두 조건 = 40회 평가</li>
+          <li>RTC로 현재 청크를 30Hz로 실행하며 다음 청크를 미리 추론</li>
+        </ul>
+        <div class="links"><a href="https://seungtae451.github.io/exclusion_inference/">결과 보기</a><a href="https://github.com/Seungtae451/exclusion_inference">코드</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="index">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Index</div>
+        <h2>전체 프로젝트</h2>
+      </div>
+      <p>분야별로 정리했습니다. 비공개 저장소는 설명만 적었습니다.</p>
+    </div>
+
+    <div class="group">
+      <h3>휴머노이드 모션<small>RETARGETING · TRACKING</small></h3>
+      <div>
+        <div class="row">
+          <h4>SuperMimic 재현 (Cocelo 적용)</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/SuperMimic-Reproduced_Cocelo">코드</a></div>
+          <p>미분 가능한 월드 모델과 짧은 구간 BPTT actor-critic으로 전신 모션을 추종하는 <em>SuperMimic</em> 재현. LAFAN1에서 논문 수준 추적 점수(0.82)를 RTX 5090 한 장으로 1.66시간에 도달. 원 재현 코드는 CuboiLeo 작업입니다.</p>
+          <div class="note">추정 · 본인 기여 범위 확인 필요</div>
+          <div class="tags"><span>mjlab</span><span>MuJoCo Warp</span><span>PyTorch</span><span>torchrun</span></div>
+        </div>
+        <div class="row">
+          <h4>SuperMimic 학습 GUI</h4>
+          <div class="status"><span>비공개</span></div>
+          <p>로봇 → 데이터(LAFAN1 / BONES-SEED) → 리타게팅(SOMA + UMR) → 학습 → Viser 재생까지 한 데스크톱 앱에서 실행. 결과는 실행별 폴더에 분리 저장합니다.</p>
+          <div class="tags"><span>PySide6</span><span>Viser</span><span>pytest</span></div>
+        </div>
+        <div class="row">
+          <h4>Neural Motion Retargeting · V10 재현</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/neural_motion_re-targeting">코드</a></div>
+          <p>논문 <em>Make Tracking Easy (NMR)</em>을 휴머노이드 V10에 맞춰 재구현. MotionMillion과 GMR로 V10 전용 학습 타깃을 생성하는 파일럿 단계입니다.</p>
+          <div class="tags"><span>MotionMillion</span><span>SMPL-X</span><span>GMR</span><span>MuJoCo</span></div>
+        </div>
+        <div class="row">
+          <h4>Video2Humanoid</h4>
+          <div class="status"><span>비공개</span></div>
+          <p>YouTube 영상(GEM-X), 텍스트 설명(Kimodo), BVH/AMC 파일을 휴머노이드 26관절 · 50Hz 참조 모션으로 바꾸고 MuJoCo에서 재생하는 데스크톱 앱.</p>
+          <div class="note">추정 · 본인 작업 여부 확인 필요</div>
+          <div class="tags"><span>GEM-X</span><span>Kimodo</span><span>MuJoCo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>텔레오퍼레이션 · VLA<small>QUEST · LEROBOT · π0.5</small></h3>
+      <div>
+        <div class="row">
+          <h4>Humanoid V9 Quest 텔레오퍼레이션</h4>
+          <div class="status"><span>비공개</span></div>
+          <p>Quest 3 상체 트래킹으로 휴머노이드 양팔을 조작하고 스틱 입력은 RL 보행 정책에 전달. 테이블로 걸어가 박스를 드는 시연을 LeRobot 데이터셋으로 자동 저장합니다.</p>
+          <div class="tags"><span>Isaac Sim 5.1</span><span>Isaac Lab</span><span>WebXR</span><span>LeRobot</span></div>
+        </div>
+        <div class="row">
+          <h4>Quest 연동 F14 로봇팔 VLA</h4>
+          <div class="status"><span>비공개</span></div>
+          <p>Quest 컨트롤러로 F14 로봇팔을 조작해 100개 에피소드(약 5.5만 프레임)를 수집하고, π0.5를 LoRA + FSDP로 RTX 5080 두 장에서 학습. MuJoCo 프로토타입에서 Isaac Sim 버전으로 발전.</p>
+          <div class="tags"><span>OpenPI</span><span>JAX</span><span>Pinocchio IK</span><span>MuJoCo</span></div>
+        </div>
+        <div class="row">
+          <h4>Subtask 라벨링 GUI</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/subtask_labeling_gui">코드</a></div>
+          <p>RB-Y1 텔레오퍼레이션 영상에 서브태스크 구간을 표시하는 오프라인 도구. 로컬 VLM이 초안을 만들고 사람이 검수합니다. 파이썬 파일 하나, 네트워크 접근 없음.</p>
+          <div class="tags"><span>LeRobot</span><span>VLM</span><span>Python stdlib</span></div>
+        </div>
+        <div class="row">
+          <h4>Tesollo DG-5F 핸드 리타게팅 비교</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/hand_teleoperation">보고서</a></div>
+          <p>MANUS-style, AnyDexRetarget, Wuji, GeoRT 네 가지 손 리타게팅을 같은 데이터로 구현·비교하고 실패 원인까지 분석한 벤치마크.</p>
+          <div class="tags"><span>Dexterous hand</span><span>Retargeting</span><span>Benchmark</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>시뮬레이션 · 재구성<small>REAL-TO-SIM</small></h3>
+      <div>
+        <div class="row">
+          <h4>로컬 NuRec → Isaac Sim (RB-Y1)</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/rby1_isaacsim">코드</a></div>
+          <p>영상을 외부로 보내지 않고 COLMAP → 3DGUT → NuRec USDZ로 변환해 Isaac Sim 장면으로 쓰는 오프라인 Docker 파이프라인. 인터넷 없는 서버로 옮기는 절차까지 포함.</p>
+          <div class="tags"><span>COLMAP</span><span>3DGUT</span><span>NuRec</span><span>Docker</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>강화학습 보행<small>LEGGED-WHEELED</small></h3>
+      <div>
+        <div class="row">
+          <h4>FlaminGO Light · Isaac Lab RL</h4>
+          <div class="status"><a href="https://github.com/Seungtae451/IsaacSim_flamingo_light">보행</a><a href="https://github.com/Seungtae451/flamingo_light_jump">점프</a></div>
+          <p>바퀴-다리형 로봇 FlaminGO Light의 보행과 점프 강화학습 환경.</p>
+          <div class="note">추정 · 본인 기여 범위 확인 필요</div>
+          <div class="tags"><span>Isaac Lab</span><span>PPO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Toolkit</div>
+        <h2>주로 쓰는 기술</h2>
+      </div>
+    </div>
+    <div class="stack">
+      <div><h4>Simulation</h4><p>Isaac Sim · Isaac Lab<br>MuJoCo · MuJoCo Warp<br>mjlab</p></div>
+      <div><h4>Learning</h4><p>PyTorch · JAX<br>OpenPI π0.5 · LoRA/FSDP<br>RL · World model · BPTT</p></div>
+      <div><h4>Robotics</h4><p>Motion retargeting<br>IK (Pinocchio) · URDF<br>LeRobot datasets</p></div>
+      <div><h4>Interfaces</h4><p>Quest 3 WebXR<br>PySide6 · Viser<br>ONNX Runtime Web · WASM</p></div>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">
+  <p class="big">함께 이야기하고 싶다면<br>GitHub에서 찾아 주세요.</p>
+  <div class="meta">
+    <a href="https://github.com/Seungtae451">github.com/Seungtae451 ↗</a>
+    <span>© 2026 Seungtae Kim</span>
+  </div>
+</footer>
 </body>
 </html>
